@@ -13,6 +13,8 @@ Check earnings, manage your computers and request payouts from your own code. Wo
 
 ## Install
 
+Published on [npm](https://www.npmjs.com/package/@sparehash/sdk).
+
 ```sh
 npm install @sparehash/sdk
 ```
@@ -57,12 +59,15 @@ Failures throw `SpareHashError` with `status`, `message`, `code` and `kind`. Bra
 
 ## Links
 
-- Docs: <https://sparehash.com/docs>
+- npm: <https://www.npmjs.com/package/@sparehash/sdk>
+- Releases: <https://github.com/Sparehash/sparehash-js/releases> · Changelog: [CHANGELOG.md](https://github.com/Sparehash/sparehash-js/blob/main/CHANGELOG.md)
+- Docs: <https://sparehash.com/docs/sdks>
 - Website: <https://sparehash.com>
-- Support: support@sparehash.com
 - Python SDK: [`sparehash`](https://pypi.org/project/sparehash/)
 - MCP server: [`@sparehash/mcp`](https://www.npmjs.com/package/@sparehash/mcp)
+- Headless miner: [sparehash-cli](https://github.com/Sparehash/sparehash-cli)
 - Issues: <https://github.com/Sparehash/sparehash-js/issues>
+- Support: support@sparehash.com
 
 ## License
 
