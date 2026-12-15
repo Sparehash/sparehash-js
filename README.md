@@ -65,7 +65,7 @@ Failures throw `SpareHashError` with `status`, `message`, `code` and `kind`. Bra
 - Website: <https://sparehash.com>
 - Python SDK: [`sparehash`](https://pypi.org/project/sparehash/)
 - MCP server: [`@sparehash/mcp`](https://www.npmjs.com/package/@sparehash/mcp)
-- Headless miner: [sparehash-cli](https://github.com/Sparehash/sparehash-cli)
+- Headless miner: [`@sparehash/cli`](https://www.npmjs.com/package/@sparehash/cli) · [`sparehash-cli`](https://pypi.org/project/sparehash-cli/) · [repo](https://github.com/Sparehash/sparehash-cli)
 - Issues: <https://github.com/Sparehash/sparehash-js/issues>
 - Support: support@sparehash.com
 
