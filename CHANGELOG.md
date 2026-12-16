@@ -2,6 +2,10 @@
 
 All notable changes to this package. Releases: <https://github.com/Sparehash/sparehash-js/releases>.
 
+## 1.0.3 - 2026-12-16
+
+Payouts are Monero only: the cash payout option is removed from the types.
+
 ## 1.0.2 - 2026-12-15
 
 Package metadata: changelog link, keywords and registry links in the README.

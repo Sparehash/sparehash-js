@@ -1,6 +1,6 @@
 {
   "name": "@sparehash/sdk",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "TypeScript client for the SpareHash API: earnings, computers and payouts.",
   "type": "module",
   "main": "dist/index.js",

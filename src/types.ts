@@ -99,14 +99,10 @@ export interface Payout {
   feeAtomic?: number;
   /** XMR/USD reference price (micro-USD per XMR) the amount was computed at. */
   priceMicroUsd?: number;
-  /** "monero" for a real wallet payout, "dryrun" for the simulator, "tremendous" for a cash payout. */
-  rail?: "monero" | "dryrun" | "tremendous";
-  /** "xmr" (absent on older payouts) or "cash". */
-  method?: "xmr" | "cash";
-  /** Cash payouts: the dollars paid (90% of amountUsd, rounded down to whole cents), fixed at creation. */
-  cashAmountUsd?: number;
-  /** Cash payouts: when the server read the XMR/USD price in priceMicroUsd. */
-  priceAt?: string;
+  /** "monero" for a real wallet payout, "dryrun" for the simulator. */
+  rail?: "monero" | "dryrun";
+  /** Always "xmr". */
+  method?: "xmr";
   /** Confirmations of the transaction so far; the payout is Confirmed at 10. */
   confirmations?: number;
   status: "Queued" | "Held" | "Approved" | "Processing" | "Sent" | "Confirmed" | "Failed" | "Refunded";
@@ -163,8 +159,8 @@ export interface Health {
 
 export interface PayoutRequest {
   amountUsd: number;
-  /** "xmr" (default): Monero to the saved address, minimum $2. "cash": 90% of the amount in dollars to the account's verified email (PayPal, Venmo, bank or gift card), minimum $5; coinId/address are not used. */
-  method?: "xmr" | "cash";
+  /** "xmr" (default): Monero to the saved address, minimum $2. Payouts are Monero only; any other value is refused with 400 payout_method_unsupported. */
+  method?: "xmr";
   /** Optional echo of the saved payout coin; a different one is refused (save it with setPayoutCoin first). */
   coinId?: string;
   /** Optional echo of the saved payout address; a different one is refused (save it with setPayoutCoin first). */
