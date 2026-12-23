@@ -1,4 +1,4 @@
-// Types mirror the SpareHash OpenAPI 3.1 document (https://sparehash.com/v1/openapi.json).
+// Types mirror the SpareHash OpenAPI 3.1 document (https://sparehash.com/api/pool/v1/openapi.json).
 
 export type DeviceStatus = "Mining" | "Idle wait" | "On battery" | "Thermal cap" | "Paused";
 export type CpuCap = 25 | 50 | 75;
@@ -20,6 +20,8 @@ export interface Device {
   idleOnly?: boolean;
   mode?: string;
   earned24hUsd?: number;
+  /** earned24hUsd at the current reference price; absent while no price is available. */
+  earned24hXmr?: number;
   acceptedShares?: number;
   rejectedShares?: number;
   online?: boolean;
@@ -155,6 +157,7 @@ export interface Health {
   earningsHistory?: { date: string; netUsd: number }[];
   ledgerBalanced?: boolean;
   dryRunOnly?: boolean;
+  sweep?: "enabled" | "disabled";
 }
 
 export interface PayoutRequest {

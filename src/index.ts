@@ -248,6 +248,7 @@ export class SpareHash {
     const repeatable = method === "GET" || o.idempotencyKey !== undefined;
     for (let attempt = 0; ; attempt++) {
       let res: Response;
+      let data: Record<string, unknown>;
       try {
         res = await this.fetchImpl(url, {
           method,
@@ -262,12 +263,13 @@ export class SpareHash {
           // Never follow redirects: fetch would carry the Authorization header to the new host.
           redirect: "error",
         });
+        // Inside the try: the connection can also break, or time out, while the body arrives.
+        data = await readJson(res);
       } catch (err) {
         const timedOut = err instanceof Error && (err.name === "TimeoutError" || err.name === "AbortError");
         if (repeatable && attempt < this.maxRetries) { await sleep(Math.min(250 * 2 ** attempt, 2000)); continue; }
         throw new SpareHashError(`could not reach the SpareHash API: ${err instanceof Error ? err.message : String(err)}`, 0, undefined, timedOut ? "timeout" : "network");
       }
-      const data = await readJson(res);
       if (res.ok) return data as T;
       if (res.status === 429) {
         const retryAfter = parseRetryAfter(res.headers.get("retry-after"));
